@@ -1,0 +1,25 @@
+-- Milestone 1: Users table
+CREATE TABLE IF NOT EXISTS users (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    birth_date DATE NOT NULL,
+    age_pool ENUM('under_18', '18_plus') NOT NULL,
+    role ENUM('player', 'admin') NOT NULL DEFAULT 'player',
+    status ENUM('active', 'suspended', 'banned') NOT NULL DEFAULT 'active',
+    interface_language ENUM('en', 'fr', 'ar') NOT NULL DEFAULT 'en',
+    email_verified TINYINT(1) NOT NULL DEFAULT 0,
+    email_verification_token VARCHAR(64) DEFAULT NULL,
+    email_verification_expires DATETIME DEFAULT NULL,
+    password_reset_token VARCHAR(64) DEFAULT NULL,
+    password_reset_expires DATETIME DEFAULT NULL,
+    discord_username VARCHAR(32) DEFAULT NULL,
+    discord_reveal_enabled TINYINT(1) NOT NULL DEFAULT 0,
+    onboarding_completed TINYINT(1) NOT NULL DEFAULT 0,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_email (email),
+    INDEX idx_age_pool (age_pool),
+    INDEX idx_status (status),
+    INDEX idx_role (role)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
